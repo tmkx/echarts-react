@@ -49,14 +49,23 @@ import { useChartContext, useRegister, type EChartExt } from './shared.js';
 function defineComponent<T extends ComponentOption>(ext: EChartExt) {
   return function ChartComponent(props: ComposeOption<T>) {
     const ctx = useChartContext();
+    const key = React.useRef(null);
 
     useRegister(echarts => {
       echarts.use(ext);
     });
 
     React.useLayoutEffect(() => {
-      ctx.options.push(props);
+      ctx.options.set(key, props);
+      ctx.onChange?.();
     });
+
+    React.useLayoutEffect(() => {
+      return () => {
+        ctx.options.delete(key);
+        ctx.onChange?.();
+      };
+    }, [ctx]);
 
     return null;
   };

@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import type { TimelineComponentOption } from 'echarts';
 
 const meta = {
-  title: 'Bar',
+  title: 'Bar/Timeline',
 } satisfies Meta;
 
 export default meta;

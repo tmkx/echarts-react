@@ -2173,7 +2173,7 @@ export const LineDraggable: Story = {
       myChart.on('dataZoom', updatePosition);
       updatePosition();
       return () => {
-        window.removeEventListener('reset', updatePosition);
+        window.removeEventListener('resize', updatePosition);
         myChart.off('dataZoom', updatePosition);
       };
     }, []);

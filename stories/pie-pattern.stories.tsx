@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import * as React from 'react';
 
 const meta = {
-  title: 'Pie',
+  title: 'Pie/Patterns',
 } satisfies Meta;
 
 export default meta;

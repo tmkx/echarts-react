@@ -30,3 +30,5 @@ function Demo() {
   );
 }
 ```
+
+Set the chart's width and height with `style` or CSS. It resizes automatically as its container changes.
