@@ -6,8 +6,11 @@ export { echarts };
 
 export type EChartsCore = typeof echarts;
 
+export type ChildOptions = Map<object, echarts.EChartsCoreOption>;
+
 export interface ChartContextValue {
-  options: echarts.EChartsCoreOption[];
+  options: ChildOptions;
+  onChange?: () => void;
 }
 
 export const defaultSetOptionOpt: SetOptionOpts = {
@@ -19,7 +22,7 @@ export const ChartContext = React.createContext<ChartContextValue | null>(null);
 
 export const useInitialChartContext = () => {
   const [chartContextValue] = React.useState<ChartContextValue>(() => ({
-    options: [],
+    options: new Map(),
   }));
   return chartContextValue;
 };

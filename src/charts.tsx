@@ -14,6 +14,7 @@ import type {
   ScatterSeriesOption,
   SunburstSeriesOption,
   ThemeRiverSeriesOption,
+  ToolboxComponentOption,
 } from 'echarts';
 import {
   BarChart as EChartBarChart,
@@ -39,15 +40,10 @@ import {
   echarts,
   useInitialChartContext,
   useRegister,
+  type ChildOptions,
   type EChartExt,
   type Simplify,
 } from './shared.js';
-
-function assignForwardedRef<T>(ref: React.ForwardedRef<T>, value: T | null) {
-  if (!ref) return;
-  if (typeof ref === 'function') ref(value);
-  else ref.current = value;
-}
 
 interface ChartBaseProps<T extends readonly ChartComponentType[]> {
   className?: string;
@@ -78,6 +74,68 @@ interface ChartComponentType<in T extends ComponentOption = any> {
   ext: EChartExt;
 }
 
+function getBaseOption(option: echarts.EChartsCoreOption): Record<string, unknown> {
+  return option.baseOption ? { ...option.baseOption, timeline: option.baseOption.timeline ?? option.timeline } : option;
+}
+
+function hasComponentOption(value: unknown) {
+  return Array.isArray(value) ? value.length > 0 : value != null;
+}
+
+function hasToolboxRestore(option: Record<string, unknown>) {
+  const toolbox = option.toolbox as ToolboxComponentOption | ToolboxComponentOption[] | undefined;
+  return (Array.isArray(toolbox) ? toolbox : [toolbox]).some(
+    item => item?.show !== false && item?.feature?.restore && item.feature.restore.show !== false,
+  );
+}
+
+function updateRestoreSnapshot(chart: echarts.ECharts, sources: echarts.EChartsCoreOption[]) {
+  let options: echarts.EChartsCoreOption['options'];
+  let media: echarts.EChartsCoreOption['media'];
+  for (const source of sources) {
+    if (source.options?.length) options = source.options;
+    if (source.media?.length) media = source.media;
+  }
+  // getOption() only contains the active option, not timeline frames or media rules.
+  chart.setOption({ ...chart.getOption(), ...(options && { options }), ...(media && { media }) }, { notMerge: true });
+}
+
+function applyOptions(
+  chart: echarts.ECharts,
+  previous: ChildOptions | null,
+  current: ChildOptions,
+  props: echarts.EChartsCoreOption,
+) {
+  const removedTypes = new Set<string>();
+  for (const [key, option] of previous ?? []) {
+    const next = current.get(key);
+    if (next === option) continue;
+    const nextBase = next && getBaseOption(next);
+    for (const [type, value] of Object.entries(getBaseOption(option))) {
+      if (hasComponentOption(value) && !hasComponentOption(nextBase?.[type]) && echarts.ComponentModel.hasClass(type)) {
+        removedTypes.add(type);
+      }
+    }
+  }
+
+  // Normal merge retains omitted components. Clear affected types before replaying surviving options.
+  if (removedTypes.size > 0) {
+    chart.setOption({}, { ...defaultSetOptionOpt, replaceMerge: [...removedTypes] });
+  }
+  for (const [key, option] of current) {
+    if (removedTypes.size > 0 || previous?.get(key) !== option) chart.setOption(option, defaultSetOptionOpt);
+  }
+  const sources = [...current.values(), props];
+  const restore = sources.some(
+    option =>
+      hasToolboxRestore(getBaseOption(option)) ||
+      option.options?.some(hasToolboxRestore) ||
+      option.media?.some(({ option }) => hasToolboxRestore(option)),
+  );
+  chart.setOption(props, restore ? defaultSetOptionOpt : undefined);
+  if (restore) updateRestoreSnapshot(chart, sources);
+}
+
 function defineChart<T extends ComponentOption>(ext: EChartExt) {
   const ChartComponent = React.forwardRef(
     (
@@ -87,27 +145,61 @@ function defineChart<T extends ComponentOption>(ext: EChartExt) {
       const containerRef = React.useRef<HTMLDivElement>(null);
       const chartRef = React.useRef<echarts.ECharts | null>(null);
       const ctx = useInitialChartContext();
+      const appliedOptions = React.useRef<ChildOptions | null>(null);
 
       useRegister(echarts => {
         echarts.use([ext, use, compose?.map(comp => comp.ext).flat() || []].flat().filter(Boolean));
       });
 
       React.useLayoutEffect(() => {
-        const chart = (chartRef.current = echarts.init(containerRef.current, null));
-        assignForwardedRef(ref, chart);
+        const container = containerRef.current!;
+        const chart = (chartRef.current = echarts.init(container, null));
+        let frame: number | null = null;
+        let disposed = false;
+        const observer = new ResizeObserver(() => {
+          if (disposed || frame !== null) return;
+          frame = requestAnimationFrame(() => {
+            frame = null;
+            if (!disposed && container.clientWidth > 0 && container.clientHeight > 0) chart.resize();
+          });
+        });
+        observer.observe(container);
+
         return () => {
+          disposed = true;
+          observer.disconnect();
+          if (frame !== null) cancelAnimationFrame(frame);
           chart.dispose();
-          assignForwardedRef(ref, null);
+          chartRef.current = null;
+          appliedOptions.current = null;
         };
       }, []);
+
+      React.useImperativeHandle(ref, () => chartRef.current!, []);
 
       React.useLayoutEffect(() => {
         const chart = chartRef.current;
         if (!chart) return;
-        for (const opt of ctx.options) chart.setOption(opt, defaultSetOptionOpt);
-        chart.setOption(props, defaultSetOptionOpt);
-        chart.setOption(chart.getOption(), { notMerge: true }); // used for toolbox.restore snapshot
-        ctx.options.length = 0;
+        const flush = () => {
+          const options = new Map(ctx.options);
+          applyOptions(chart, appliedOptions.current, options, props);
+          appliedOptions.current = options;
+        };
+        let scheduled = false;
+        const schedule = () => {
+          if (scheduled) return;
+          scheduled = true;
+          queueMicrotask(() => {
+            scheduled = false;
+            if (ctx.onChange === schedule) flush();
+          });
+        };
+        // Parent commits flush in layout; child-only commits batch into a microtask.
+        ctx.onChange = schedule;
+        flush();
+        return () => {
+          delete ctx.onChange;
+        };
       });
 
       return (

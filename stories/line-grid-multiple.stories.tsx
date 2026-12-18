@@ -2,7 +2,7 @@ import { DataZoom, Legend, LineChart, Title, Toolbox, Tooltip } from '@fanciers/
 import type { Meta, StoryObj } from '@storybook/react';
 
 const meta = {
-  title: 'Line',
+  title: 'Line/Multiple Grids',
 } satisfies Meta;
 
 export default meta;
