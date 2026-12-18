@@ -1,6 +1,8 @@
 {
   "cSpell.words": ["oxfmt", "sankey"],
   "editor.defaultFormatter": "oxc.oxc-vscode",
-  "typescript.enablePromptUseWorkspaceTsdk": true,
-  "typescript.tsdk": "node_modules/typescript/lib"
+  "js/ts.tsdk.promptToUseWorkspaceVersion": true,
+  "[typescriptreact]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode"
+  }
 }

@@ -33,7 +33,6 @@ import {
 import { GridComponent } from 'echarts/components';
 import type { ComponentOption } from 'echarts/types/src/util/types.js';
 import React from 'react';
-
 import {
   ChartContext,
   defaultSetOptionOpt,
@@ -73,7 +72,7 @@ interface ChartComponentType<in T extends ComponentOption = any> {
       echarts.EChartsCoreOption &
       ResolveChartOptionProps<ResolveComponentOption<T | U[number]>> & {
         ref?: React.Ref<echarts.ECharts>;
-      }
+      },
   ): React.JSX.Element;
 
   ext: EChartExt;
@@ -83,14 +82,14 @@ function defineChart<T extends ComponentOption>(ext: EChartExt) {
   const ChartComponent = React.forwardRef(
     (
       { className, style, containerProps, compose, use, children, ...props }: ChartBaseProps<any>,
-      ref: React.ForwardedRef<echarts.ECharts>
+      ref: React.ForwardedRef<echarts.ECharts>,
     ) => {
       const containerRef = React.useRef<HTMLDivElement>(null);
       const chartRef = React.useRef<echarts.ECharts | null>(null);
       const ctx = useInitialChartContext();
 
-      useRegister((echarts) => {
-        echarts.use([ext, use, compose?.map((comp) => comp.ext).flat() || []].flat().filter(Boolean));
+      useRegister(echarts => {
+        echarts.use([ext, use, compose?.map(comp => comp.ext).flat() || []].flat().filter(Boolean));
       });
 
       React.useLayoutEffect(() => {
@@ -117,7 +116,7 @@ function defineChart<T extends ComponentOption>(ext: EChartExt) {
           {children}
         </ChartContext.Provider>
       );
-    }
+    },
   ) as unknown as ChartComponentType<T>;
   ChartComponent.ext = ext;
   return ChartComponent;

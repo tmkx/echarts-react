@@ -44,14 +44,13 @@ import {
 } from 'echarts/components';
 import type { ComponentOption } from 'echarts/types/src/util/types.js';
 import React from 'react';
-
 import { useChartContext, useRegister, type EChartExt } from './shared.js';
 
 function defineComponent<T extends ComponentOption>(ext: EChartExt) {
   return function ChartComponent(props: ComposeOption<T>) {
     const ctx = useChartContext();
 
-    useRegister((echarts) => {
+    useRegister(echarts => {
       echarts.use(ext);
     });
 

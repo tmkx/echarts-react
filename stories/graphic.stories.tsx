@@ -1,4 +1,5 @@
-import { BaseChart, echarts, Graphic } from '@fanciers/echarts-react';
+import type { echarts } from '@fanciers/echarts-react';
+import { BaseChart, Graphic } from '@fanciers/echarts-react';
 import type { Meta, StoryObj } from '@storybook/react';
 import type { GraphicComponentOption } from 'echarts';
 import * as React from 'react';
@@ -64,7 +65,7 @@ export const GraphicLoading: Story = {
                 type: 'group',
                 left: 'center',
                 top: 'center',
-                children: new Array(7).fill(0).map((_, i) => ({
+                children: Array.from({ length: 7 }, (_, i) => ({
                   type: 'rect',
                   x: i * 20,
                   shape: { x: 0, y: -40, width: 10, height: 80 },
@@ -136,8 +137,8 @@ function getNoiseHelper() {
     66, 215, 61, 156, 180,
   ];
   // To remove the need for index wrapping, double the permutation table length
-  let perm = new Array(512);
-  let gradP = new Array(512);
+  let perm: any[] = Array.from({ length: 512 });
+  let gradP: any[] = Array.from({ length: 512 });
   // This isn't a very good seeding function, but it works ok. It supports 2^16
   // different seed values. Write something better if you need more seeds.
   function seed(seed: number) {

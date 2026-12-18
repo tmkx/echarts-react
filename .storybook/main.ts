@@ -1,7 +1,7 @@
 import path from 'node:path';
-
 import type { StorybookConfig } from '@storybook/react-vite';
-import { Plugin, defineConfig, mergeConfig } from 'vite';
+import type { Plugin } from 'vite-plus';
+import { defineConfig, mergeConfig } from 'vite-plus';
 
 const config: StorybookConfig = {
   stories: [
@@ -17,7 +17,7 @@ const config: StorybookConfig = {
     disableWhatsNewNotifications: true,
   },
   framework: '@storybook/react-vite',
-  viteFinal: (config) =>
+  viteFinal: config =>
     mergeConfig(
       config,
       defineConfig({
@@ -25,7 +25,7 @@ const config: StorybookConfig = {
         plugins: [
           readmeAliasPlugin(), //
         ],
-      })
+      }),
     ),
 };
 

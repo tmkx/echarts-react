@@ -173,7 +173,7 @@ export const BarRichText: Story = {
           inverse: true,
           data: ['Sunny', 'Cloudy', 'Showers'],
           axisLabel: {
-            formatter: (value) => '{' + value + '| }\n{value|' + value + '}',
+            formatter: value => '{' + value + '| }\n{value|' + value + '}',
             margin: 20,
             rich: {
               value: { lineHeight: 30, align: 'center' },

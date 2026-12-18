@@ -30,35 +30,33 @@
   },
   "scripts": {
     "dev": "storybook dev",
-    "fmt": "oxfmt",
-    "fmt:check": "oxfmt --check",
-    "test": "vitest",
-    "prepack": "tsdown",
-    "lint": "tsc --noEmit"
+    "format": "vp fmt . --write",
+    "fmt:check": "vp fmt . --check",
+    "lint": "vp lint",
+    "lint:fix": "vp lint --fix",
+    "test": "vp test run",
+    "prepack": "vp pack"
   },
   "dependencies": {
     "echarts": "^6.1.0"
   },
   "devDependencies": {
-    "@storybook/addon-docs": "^10.4.6",
-    "@storybook/react": "^10.4.6",
-    "@storybook/react-vite": "^10.4.6",
-    "@types/node": "^25.9.3",
-    "@types/react": "^19.2.17",
-    "@types/react-dom": "^19.2.3",
-    "oxfmt": "^0.55.0",
-    "react": "^19.2.7",
-    "react-dom": "^19.2.7",
-    "storybook": "^10.4.6",
-    "swr": "^2.4.1",
-    "tsdown": "^0.22.3",
-    "typescript": "^6.0.3",
-    "vite": "^8.0.16",
-    "vitest": "^4.1.9"
+    "@storybook/addon-docs": "^11.0.7",
+    "@storybook/react": "^11.0.7",
+    "@storybook/react-vite": "^11.0.7",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "storybook": "^11.0.7",
+    "swr": "^2.5.1",
+    "typescript": "^7.1.2",
+    "vite-plus": "^1.11.0"
   },
   "peerDependencies": {
     "react": ">=18.0.0",
     "react-dom": ">=18.0.0"
   },
-  "packageManager": "pnpm@11.8.0"
+  "packageManager": "pnpm@12.29.0"
 }

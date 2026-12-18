@@ -340,12 +340,12 @@ export const BarBreaksSimple: Story = {
       if (!myChart) return;
       const axisBreakChangedHandler = (params: AxisBreakChangedEvent) => {
         // If there is any axis break expanded, we need to show the collapse button.
-        const needReset = params.breaks.some((brk) => brk.isExpanded);
-        setCurrentAxisBreaks((breaks) =>
+        const needReset = params.breaks.some(brk => brk.isExpanded);
+        setCurrentAxisBreaks(breaks =>
           breaks.map((brk): typeof brk => {
-            const newBrk = params.breaks.find((newBrk) => newBrk.start === brk.start && newBrk.end === brk.end);
+            const newBrk = params.breaks.find(newBrk => newBrk.start === brk.start && newBrk.end === brk.end);
             return newBrk ? { ...brk, isExpanded: newBrk.isExpanded } : brk;
-          })
+          }),
         );
         setGraphic(
           needReset
@@ -368,12 +368,12 @@ export const BarBreaksSimple: Story = {
                   ],
                 },
               ]
-            : []
+            : [],
         );
       };
       const clickHandler = (params: echarts.ECElementEvent) => {
         if (params.name === 'collapseAxisBreakBtn') {
-          setCurrentAxisBreaks((breaks) => breaks.map((brk) => ({ ...brk, isExpanded: false })));
+          setCurrentAxisBreaks(breaks => breaks.map(brk => ({ ...brk, isExpanded: false })));
           setGraphic([]);
         }
       };
@@ -774,10 +774,10 @@ export const BarStackNormalization: Story = {
           type: 'bar',
           stack: 'total',
           barWidth: '60%',
-          label: { show: true, formatter: (params) => Math.round((params.value as number) * 100) + '%' },
+          label: { show: true, formatter: params => Math.round((params.value as number) * 100) + '%' },
           data: rawData[sid]!.map((d, did) => (totalData[did]! <= 0 ? 0 : d / totalData[did]!)),
         };
-      }
+      },
     );
 
     return (
@@ -824,10 +824,10 @@ export const BarStackNormalizationAndVariation: Story = {
           type: 'bar',
           stack: 'total',
           barWidth: '60%',
-          label: { show: true, formatter: (params) => Math.round((params.value as number) * 100) + '%' },
+          label: { show: true, formatter: params => Math.round((params.value as number) * 100) + '%' },
           data: rawData[sid]!.map((d, did) => (totalData[did]! <= 0 ? 0 : d / totalData[did]!)),
         };
-      }
+      },
     );
     const color = ['#5070dd', '#b6d634', '#505372', '#ff994d', '#0ca8df'];
     const elements: any[] = [];
@@ -1211,13 +1211,13 @@ export const MixLineBar: Story = {
           {
             name: 'Evaporation',
             type: 'bar',
-            tooltip: { valueFormatter: (value) => value + ' ml' },
+            tooltip: { valueFormatter: value => value + ' ml' },
             data: [2.0, 4.9, 7.0, 23.2, 25.6, 76.7, 135.6, 162.2, 32.6, 20.0, 6.4, 3.3],
           },
           {
             name: 'Precipitation',
             type: 'bar',
-            tooltip: { valueFormatter: (value) => value + ' ml' },
+            tooltip: { valueFormatter: value => value + ' ml' },
             data: [2.6, 5.9, 9.0, 26.4, 28.7, 70.7, 175.6, 182.2, 48.7, 18.8, 6.0, 2.3],
           },
           {
@@ -1225,7 +1225,7 @@ export const MixLineBar: Story = {
             type: 'line',
             yAxisIndex: 1,
             tooltip: {
-              valueFormatter: (value) => value + ' °C',
+              valueFormatter: value => value + ' °C',
             },
             data: [2.0, 2.2, 3.3, 4.5, 6.3, 10.2, 20.3, 23.4, 23.0, 16.5, 12.0, 6.2],
           },
@@ -1262,7 +1262,7 @@ export const MixZoomOnValue: Story = {
           {
             type: 'value',
             name: 'Budget (million USD)',
-            axisLabel: { formatter: (a) => (isFinite(a) ? echarts.format.addCommas(+a / 1000) : '') },
+            axisLabel: { formatter: a => (isFinite(a) ? echarts.format.addCommas(+a / 1000) : '') },
           },
         ]}
         series={[
@@ -1403,17 +1403,17 @@ export const BarAnimationDelay: Story = {
         xAxis={{ data: xAxisData, splitLine: { show: false } }}
         yAxis={{}}
         series={[
-          { name: 'bar', type: 'bar', data: data1, emphasis: { focus: 'series' }, animationDelay: (idx) => idx * 10 },
+          { name: 'bar', type: 'bar', data: data1, emphasis: { focus: 'series' }, animationDelay: idx => idx * 10 },
           {
             name: 'bar2',
             type: 'bar',
             data: data2,
             emphasis: { focus: 'series' },
-            animationDelay: (idx) => idx * 10 + 100,
+            animationDelay: idx => idx * 10 + 100,
           },
         ]}
         animationEasing="elasticOut"
-        animationDelayUpdate={(idx) => idx * 5}
+        animationDelayUpdate={idx => idx * 5}
       >
         <Title title={{ text: 'Bar Animation Delay' }} />
         <Legend legend={{ data: ['bar', 'bar2'] }} />
@@ -1487,14 +1487,14 @@ export const BarDrilldown: Story = {
       if (!myChart) return;
       const clickHandler = (event: echarts.ECElementEvent) => {
         if (!event.data) return;
-        var subData = drilldownData.find((data) => data.dataGroupId === (event.data as any).groupId);
+        var subData = drilldownData.find(data => data.dataGroupId === (event.data as any).groupId);
         if (!subData) return;
-        setXAxis({ data: subData.data.map((item) => item[0]!) });
+        setXAxis({ data: subData.data.map(item => item[0]!) });
         setSeries({
           type: 'bar',
           id: 'sales',
           dataGroupId: subData.dataGroupId,
-          data: subData.data.map((item) => item[1]),
+          data: subData.data.map(item => item[1]),
           universalTransition: { enabled: true, divideShape: 'clone' },
         });
         setGraphic([
@@ -1585,11 +1585,11 @@ export const BarRace: Story = {
 
     React.useEffect(() => {
       function run() {
-        setData((data) =>
-          data.map((v) => {
+        setData(data =>
+          data.map(v => {
             if (Math.random() > 0.9) return v + Math.round(Math.random() * 2000);
             else return v + Math.round(Math.random() * 200);
-          })
+          }),
         );
       }
       run();
@@ -1663,7 +1663,7 @@ export const BarMultiDrilldown: Story = {
     const allLevelData = [data_things, data_animals, data_fruits, data_cars, data_dogs, data_cats, data_birds, data_pomes, data_berries, data_citrus, data_suv, data_sports];
 
     const allOptions: Record<string, { id: string | number; data: (string | number)[][] }> = {};
-    allLevelData.forEach((data) => {
+    allLevelData.forEach(data => {
       // since dataItems of each data have same groupId in this
       // example, we can use groupId as optionId for optionStack.
       const optionId = data[0]![2]!;
@@ -1814,7 +1814,7 @@ export const BarRaceCountry: Story = {
             seriesLayoutBy: 'column',
             type: 'bar',
             itemStyle: {
-              color: (param) => countryColors[(param.value as any[])[3] as keyof typeof countryColors] || '#5470c6',
+              color: param => countryColors[(param.value as any[])[3] as keyof typeof countryColors] || '#5470c6',
             },
             encode: { x: dimension, y: 3 },
             label: { show: true, precision: 1, position: 'right', valueAnimation: true, fontFamily: 'monospace' },
@@ -1825,7 +1825,7 @@ export const BarRaceCountry: Story = {
         animationEasing="linear"
         animationEasingUpdate="linear"
       >
-        <Dataset dataset={{ source: data?.slice(1).filter((d) => d[4] === startYear) || [] }} />
+        <Dataset dataset={{ source: data?.slice(1).filter(d => d[4] === startYear) || [] }} />
         <Graphic
           graphic={{
             elements: [
@@ -1947,26 +1947,26 @@ export const DynamicData: Story = {
     const appCountRef = React.useRef(11);
     React.useEffect(() => {
       const timer = setInterval(function () {
-        setCategories((categories) => {
+        setCategories(categories => {
           const copy = [...categories];
           const axisData = new Date().toLocaleTimeString().replace(/^\D*/, '');
           copy.shift();
           copy.push(axisData);
           return copy;
         });
-        setCategories2((categories2) => {
+        setCategories2(categories2 => {
           const copy = [...categories2];
           copy.shift();
           copy.push(appCountRef.current++);
           return copy;
         });
-        setData((data) => {
+        setData(data => {
           const copy = [...data];
           copy.shift();
           copy.push(Math.round(Math.random() * 1000));
           return copy;
         });
-        setData2((data2) => {
+        setData2(data2 => {
           const copy = [...data2];
           data2.shift();
           data2.push(+(Math.random() * 10 + 5).toFixed(1));
@@ -2080,7 +2080,7 @@ export const Watermark: Story = {
             z: 3,
             label: { position: 'right', show: true },
             data: Object.keys(builderJson.charts).map(
-              (key) => builderJson.charts[key as keyof (typeof builderJson)['charts']]
+              key => builderJson.charts[key as keyof (typeof builderJson)['charts']],
             ),
           },
           {
@@ -2089,7 +2089,7 @@ export const Watermark: Story = {
             silent: true,
             itemStyle: { color: '#eee' },
             data: Object.keys(builderJson.charts).map(
-              (key) => builderJson.all - builderJson.charts[key as keyof (typeof builderJson)['charts']]
+              key => builderJson.all - builderJson.charts[key as keyof (typeof builderJson)['charts']],
             ),
           },
           {
@@ -2100,7 +2100,7 @@ export const Watermark: Story = {
             z: 3,
             label: { position: 'right', show: true },
             data: Object.keys(builderJson.components).map(
-              (key) => builderJson.components[key as keyof (typeof builderJson)['components']]
+              key => builderJson.components[key as keyof (typeof builderJson)['components']],
             ),
           },
           {
@@ -2111,14 +2111,14 @@ export const Watermark: Story = {
             yAxisIndex: 1,
             itemStyle: { color: '#eee' },
             data: Object.keys(builderJson.components).map(
-              (key) => builderJson.all - builderJson.components[key as keyof (typeof builderJson)['components']]
+              key => builderJson.all - builderJson.components[key as keyof (typeof builderJson)['components']],
             ),
           },
           {
             type: 'pie',
             radius: [0, '30%'],
             center: ['75%', '25%'],
-            data: Object.keys(downloadJson).map((key) => ({
+            data: Object.keys(downloadJson).map(key => ({
               name: key.replace('.js', ''),
               value: downloadJson[key as keyof typeof downloadJson],
             })),
@@ -2127,7 +2127,7 @@ export const Watermark: Story = {
             type: 'pie',
             radius: [0, '30%'],
             center: ['75%', '75%'],
-            data: Object.keys(themeJson).map((key) => ({
+            data: Object.keys(themeJson).map(key => ({
               name: key.replace('.js', ''),
               value: themeJson[key as keyof typeof themeJson],
             })),
@@ -2178,14 +2178,14 @@ export const BarPolarRealEstate: Story = {
           {
             type: 'bar',
             itemStyle: { color: 'transparent' },
-            data: data.map((d) => d[0]),
+            data: data.map(d => d[0]),
             coordinateSystem: 'polar',
             stack: 'Min Max',
             silent: true,
           },
           {
             type: 'bar',
-            data: data.map((d) => d[1]! - d[0]!),
+            data: data.map(d => d[1]! - d[0]!),
             coordinateSystem: 'polar',
             name: 'Range',
             stack: 'Min Max',
@@ -2193,7 +2193,7 @@ export const BarPolarRealEstate: Story = {
           {
             type: 'bar',
             itemStyle: { color: 'transparent' },
-            data: data.map((d) => d[2]! - barHeight),
+            data: data.map(d => d[2]! - barHeight),
             coordinateSystem: 'polar',
             stack: 'Average',
             silent: true,
@@ -2201,7 +2201,7 @@ export const BarPolarRealEstate: Story = {
           },
           {
             type: 'bar',
-            data: data.map((_d) => barHeight * 2),
+            data: data.map(_d => barHeight * 2),
             coordinateSystem: 'polar',
             name: 'Average',
             stack: 'Average',
@@ -2383,7 +2383,7 @@ export const BarBreaksBrush: Story = {
       let _brushingEl: echarts.graphic.Rect | null = null;
       const roundYValue = (val: number) => val.toFixed(Y_DATA_ROUND_PRECISION);
       const insertAndMergeNewBreakWithExistingBreaks = (newBreak: AxisBreakOption) => {
-        setCurrentAxisBreaks((_currentAxisBreaks) => {
+        setCurrentAxisBreaks(_currentAxisBreaks => {
           const currentAxisBreaks = [..._currentAxisBreaks];
           for (var i = currentAxisBreaks.length - 1; i >= 0; i--) {
             var existingBreak = currentAxisBreaks[i]!;
@@ -2439,7 +2439,7 @@ export const BarBreaksBrush: Story = {
         // Remove expanded axis breaks from _currentAxisBreaks.
         var changedBreaks = params.breaks || [];
         if (!changedBreaks.length) return;
-        setCurrentAxisBreaks((_currentAxisBreaks) => {
+        setCurrentAxisBreaks(_currentAxisBreaks => {
           const currentAxisBreaks = [..._currentAxisBreaks];
           for (const changedBreakItem of changedBreaks) {
             if (changedBreakItem.isExpanded) {
@@ -2771,8 +2771,8 @@ export const MatrixMiniBarGeo: Story = {
     function calculateDataExtentOnCol(dataSourceList: { name: string; data: (string | number)[][] }[], colIdx: number) {
       var min = Infinity;
       var max = -Infinity;
-      dataSourceList.forEach((dataSource) => {
-        dataSource.data.forEach((dataRow) => {
+      dataSourceList.forEach(dataSource => {
+        dataSource.data.forEach(dataRow => {
           var val = dataRow[colIdx] as number;
           if (val < min) min = val;
           if (val > max) max = val;
@@ -2783,7 +2783,7 @@ export const MatrixMiniBarGeo: Story = {
     function addCellPlainText(
       dataSourceList: { name: string; data: (string | number)[][] }[],
       dataColIdx: number,
-      dataRowIdx: number
+      dataRowIdx: number,
     ) {
       // Assume every dataSourceList[i] has the same region names; just for simplicity in this demo.
       var dataSource = dataSourceList[0]!;
@@ -2796,7 +2796,7 @@ export const MatrixMiniBarGeo: Story = {
       dataSourceList: { name: string; data: (string | number)[][] }[],
       dataColIdx: number,
       dataRowIdx: number,
-      dataExtentOnCol?: any[]
+      dataExtentOnCol?: any[],
     ) {
       var id = 'mini-bar-' + dataColIdx + '-' + dataRowIdx;
       grid.push({ id: id, coordinateSystem: 'matrix', coord: [dataColIdx, dataRowIdx], top: '15%', bottom: '15%' });
@@ -2844,7 +2844,7 @@ export const MatrixMiniBarGeo: Story = {
     function addCellMiniGeo(
       dataSourceList: { name: string; data: (string | number)[][] }[],
       dataColIdx: number,
-      dataRowIdx: number
+      dataRowIdx: number,
     ) {
       var id = 'mini-geo-' + dataRowIdx;
       var regionName = dataSourceList[0]!.data[dataRowIdx]![_regionColIdx];
