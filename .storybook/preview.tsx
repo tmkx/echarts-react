@@ -21,12 +21,12 @@ const preview: Preview = {
     },
   } satisfies (CoreTypes & DocsTypes)['parameters'],
   decorators: [
-    (Story) => {
+    Story => {
       return (
         <SWRConfig
           value={{
             fetcher: (url: string) =>
-              fetch(`https://corsproxy.io/?url=${encodeURIComponent(url)}`).then((res) => res.json()),
+              fetch(`https://corsproxy.io/?url=${encodeURIComponent(url)}`).then(res => res.json()),
           }}
         >
           <Story />

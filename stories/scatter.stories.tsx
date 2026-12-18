@@ -255,9 +255,9 @@ export const ScatterPunchCard: Story = {
           {
             name: 'Punch Card',
             type: 'scatter',
-            symbolSize: (val) => val[2] * 2,
+            symbolSize: val => val[2] * 2,
             data,
-            animationDelay: (idx) => idx * 5,
+            animationDelay: idx => idx * 5,
           },
         ]}
       >
@@ -306,7 +306,7 @@ export const ScatterSingleAxis: Story = {
         coordinateSystem: 'singleAxis',
         type: 'scatter',
         data: [],
-        symbolSize: (dataItem) => dataItem[1] * 4,
+        symbolSize: dataItem => dataItem[1] * 4,
       });
     });
     data.forEach(function (dataItem) {
@@ -533,7 +533,7 @@ export const ScatterLabelAlignRight: Story = {
             name: '1990',
             data: data[0]!,
             type: 'scatter',
-            symbolSize: (data) => Math.sqrt(data[2]) / 5e2,
+            symbolSize: data => Math.sqrt(data[2]) / 5e2,
             emphasis: { focus: 'self' },
             labelLayout: () => ({ x: WIDTH - 100, moveOverlap: 'shiftY' }),
             labelLine: { show: true, length2: 5, lineStyle: { color: '#bbb' } },
@@ -565,7 +565,7 @@ export const ScatterLabelAlignTop: Story = {
             name: '1990',
             data: data[0]!,
             type: 'scatter',
-            symbolSize: (data) => Math.sqrt(data[2]) / 5e2,
+            symbolSize: data => Math.sqrt(data[2]) / 5e2,
             emphasis: { focus: 'self' },
             labelLayout: { y: 20, align: 'center', hideOverlap: true, moveOverlap: 'shiftX' },
             labelLine: { show: true, length2: 5, lineStyle: { color: '#bbb' } },
@@ -709,7 +709,7 @@ export const BubbleGradient: Story = {
             name: '1990',
             data: data[0]!,
             type: 'scatter',
-            symbolSize: (data) => Math.sqrt(data[2]) / 5e2,
+            symbolSize: data => Math.sqrt(data[2]) / 5e2,
             emphasis: {
               focus: 'series',
               label: { show: true, formatter: (param: any) => param.data[3], position: 'top' },
@@ -728,7 +728,7 @@ export const BubbleGradient: Story = {
             name: '2015',
             data: data[1]!,
             type: 'scatter',
-            symbolSize: (data) => Math.sqrt(data[2]) / 5e2,
+            symbolSize: data => Math.sqrt(data[2]) / 5e2,
             emphasis: {
               focus: 'series',
               label: { show: true, formatter: (param: any) => param.data[3], position: 'top' },
@@ -980,9 +980,9 @@ export const ScatterPolarPunchCard: Story = {
             name: 'Punch Card',
             type: 'scatter',
             coordinateSystem: 'polar',
-            symbolSize: (val) => val[2] * 2,
+            symbolSize: val => val[2] * 2,
             data,
-            animationDelay: (idx) => idx * 5,
+            animationDelay: idx => idx * 5,
           },
         ]}
       >

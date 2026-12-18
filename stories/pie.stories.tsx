@@ -510,7 +510,7 @@ export const PieLegend: Story = {
       function makeWord(max: number, min: number) {
         const name = Array.from(
           { length: Math.ceil(Math.random() * max + min) },
-          () => nameList[Math.round(Math.random() * nameList.length - 1)]
+          () => nameList[Math.round(Math.random() * nameList.length - 1)],
         );
         return name.join('');
       }
@@ -711,7 +711,7 @@ export const MapIcelandPie: Story = {
     }, [geoJSON]);
 
     function randomPieSeries(center: [number, number] | string, radius: number): PieSeriesOption {
-      const data = ['A', 'B', 'C', 'D'].map((t) => {
+      const data = ['A', 'B', 'C', 'D'].map(t => {
         return { value: Math.round(Math.random() * 100), name: 'Category ' + t };
       });
       return {
@@ -740,7 +740,7 @@ export const MapIcelandPie: Story = {
               ? 'Vestfirðir'
               : // or you can only use the LngLat array
                 [-13, 66],
-            30
+            30,
           ),
         ]}
       >
@@ -781,21 +781,19 @@ export const CalendarPie: Story = {
       return data;
     }
     const scatterData = getVirtualData();
-    const pieSeries = scatterData.map(
-      (item, index): PieSeriesOption => ({
-        type: 'pie',
-        id: `pie-${index}`,
-        center: item[0]!,
-        radius: pieRadius,
-        coordinateSystem: 'calendar',
-        label: { formatter: '{c}', position: 'inside' },
-        data: [
-          { name: 'Work', value: Math.round(Math.random() * 24) },
-          { name: 'Entertainment', value: Math.round(Math.random() * 24) },
-          { name: 'Sleep', value: Math.round(Math.random() * 24) },
-        ],
-      })
-    );
+    const pieSeries = scatterData.map((item, index): PieSeriesOption => ({
+      type: 'pie',
+      id: `pie-${index}`,
+      center: item[0]!,
+      radius: pieRadius,
+      coordinateSystem: 'calendar',
+      label: { formatter: '{c}', position: 'inside' },
+      data: [
+        { name: 'Work', value: Math.round(Math.random() * 24) },
+        { name: 'Entertainment', value: Math.round(Math.random() * 24) },
+        { name: 'Sleep', value: Math.round(Math.random() * 24) },
+      ],
+    }));
 
     return (
       <PieChart
@@ -809,7 +807,7 @@ export const CalendarPie: Story = {
             symbolSize: 0,
             label: {
               show: true,
-              formatter: (params) => echarts.time.format((params.value as [string, number])[0], '{dd}', false),
+              formatter: params => echarts.time.format((params.value as [string, number])[0], '{dd}', false),
               offset: [-cellSize[0] / 2 + 10, -cellSize[1] / 2 + 10],
               fontSize: 14,
             },

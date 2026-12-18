@@ -1,3 +1,4 @@
+// oxlint-disable no-unused-expressions
 import {
   AxisBreak,
   Dataset,
@@ -688,8 +689,8 @@ export const LineGradient: Story = {
   render() {
     // prettier-ignore
     const data: [string, number][] = [["2000-06-05", 116], ["2000-06-06", 129], ["2000-06-07", 135], ["2000-06-08", 86], ["2000-06-09", 73], ["2000-06-10", 85], ["2000-06-11", 73], ["2000-06-12", 68], ["2000-06-13", 92], ["2000-06-14", 130], ["2000-06-15", 245], ["2000-06-16", 139], ["2000-06-17", 115], ["2000-06-18", 111], ["2000-06-19", 309], ["2000-06-20", 206], ["2000-06-21", 137], ["2000-06-22", 128], ["2000-06-23", 85], ["2000-06-24", 94], ["2000-06-25", 71], ["2000-06-26", 106], ["2000-06-27", 84], ["2000-06-28", 93], ["2000-06-29", 85], ["2000-06-30", 73], ["2000-07-01", 83], ["2000-07-02", 125], ["2000-07-03", 107], ["2000-07-04", 82], ["2000-07-05", 44], ["2000-07-06", 72], ["2000-07-07", 106], ["2000-07-08", 107], ["2000-07-09", 66], ["2000-07-10", 91], ["2000-07-11", 92], ["2000-07-12", 113], ["2000-07-13", 107], ["2000-07-14", 131], ["2000-07-15", 111], ["2000-07-16", 64], ["2000-07-17", 69], ["2000-07-18", 88], ["2000-07-19", 77], ["2000-07-20", 83], ["2000-07-21", 111], ["2000-07-22", 57], ["2000-07-23", 55], ["2000-07-24", 60]];
-    const dateList = data.map((item) => item[0]);
-    const valueList = data.map((item) => item[1]);
+    const dateList = data.map(item => item[0]);
+    const valueList = data.map(item => item[1]);
     return (
       <LineChart
         style={{ width: 720, height: 500 }}
@@ -811,7 +812,7 @@ export const AreaSimple: Story = {
           },
         ]}
       >
-        <Tooltip tooltip={{ trigger: 'axis', position: (pt) => [pt[0], '10%'] }} />
+        <Tooltip tooltip={{ trigger: 'axis', position: pt => [pt[0], '10%'] }} />
         <Title title={{ left: 'center', text: 'Large Area Chart' }} />
         <DataZoom
           dataZoom={[
@@ -829,7 +830,7 @@ export const ConfidenceBand: Story = {
   name: 'Confidence Band',
   render() {
     const { data } = useSWR<{ date: string; value: number; u: number; l: number }[]>(
-      'https://echarts.apache.org/examples/data/asset/data/confidence-band.json'
+      'https://echarts.apache.org/examples/data/asset/data/confidence-band.json',
     );
     var base = -(
       data?.reduce(function (min, val) {
@@ -842,7 +843,7 @@ export const ConfidenceBand: Story = {
         style={{ width: 720, height: 500 }}
         xAxis={{
           type: 'category',
-          data: data?.map((item) => item.date) || [],
+          data: data?.map(item => item.date) || [],
           axisLabel: {
             formatter(value, idx) {
               var date = new Date(value);
@@ -853,7 +854,7 @@ export const ConfidenceBand: Story = {
         }}
         yAxis={{
           axisLabel: { formatter: (val: number) => (val - base) * 100 + '%' },
-          axisPointer: { label: { formatter: (params) => ((Number(params.value) - base) * 100).toFixed(1) + '%' } },
+          axisPointer: { label: { formatter: params => ((Number(params.value) - base) * 100).toFixed(1) + '%' } },
           splitNumber: 3,
         }}
         grid={{ left: '3%', right: '4%', bottom: '3%', containLabel: true }}
@@ -861,7 +862,7 @@ export const ConfidenceBand: Story = {
           {
             name: 'L',
             type: 'line',
-            data: data?.map((item) => item.l + base) || [],
+            data: data?.map(item => item.l + base) || [],
             lineStyle: { opacity: 0 },
             stack: 'confidence-band',
             symbol: 'none',
@@ -869,7 +870,7 @@ export const ConfidenceBand: Story = {
           {
             name: 'U',
             type: 'line',
-            data: data?.map((item) => item.u - item.l) || [],
+            data: data?.map(item => item.u - item.l) || [],
             lineStyle: { opacity: 0 },
             areaStyle: { color: '#ccc' },
             stack: 'confidence-band',
@@ -877,7 +878,7 @@ export const ConfidenceBand: Story = {
           },
           {
             type: 'line',
-            data: data?.map((item) => item.value + base) || [],
+            data: data?.map(item => item.value + base) || [],
             itemStyle: { color: '#333' },
             showSymbol: false,
           },
@@ -915,19 +916,19 @@ export const LineAQI: Story = {
   name: 'Beijing AQI',
   render() {
     const { data } = useSWR<[date: string, value: number][]>(
-      'https://echarts.apache.org/examples/data/asset/data/aqi-beijing.json'
+      'https://echarts.apache.org/examples/data/asset/data/aqi-beijing.json',
     );
 
     return (
       <LineChart
         style={{ width: 720, height: 500 }}
         grid={{ left: '5%', right: '15%', bottom: '10%' }}
-        xAxis={{ data: data?.map((item) => item[0]) || [] }}
+        xAxis={{ data: data?.map(item => item[0]) || [] }}
         yAxis={{}}
         series={{
           name: 'Beijing AQI',
           type: 'line',
-          data: data?.map((item) => item[1]) || [],
+          data: data?.map(item => item[1]) || [],
           markLine: {
             silent: true,
             lineStyle: { color: '#333' },
@@ -975,7 +976,7 @@ export const MultipleXAxis: Story = {
             axisLine: { onZero: false, lineStyle: { color: colors[1]! } },
             axisPointer: {
               label: {
-                formatter: (params) =>
+                formatter: params =>
                   'Precipitation  ' +
                   params.value +
                   (params.seriesData.length ? '：' + params.seriesData[0]!.data : ''),
@@ -990,7 +991,7 @@ export const MultipleXAxis: Story = {
             axisLine: { onZero: false, lineStyle: { color: colors[0]! } },
             axisPointer: {
               label: {
-                formatter: (params) =>
+                formatter: params =>
                   'Precipitation  ' +
                   params.value +
                   (params.seriesData.length ? '：' + params.seriesData[0]!.data : ''),
@@ -1045,7 +1046,7 @@ export const AreaTimeAxis: Story = {
         yAxis={{ type: 'value', boundaryGap: [0, '100%'] }}
         series={[{ name: 'Fake Data', type: 'line', smooth: true, symbol: 'none', areaStyle: {}, data: data }]}
       >
-        <Tooltip tooltip={{ trigger: 'axis', position: (pt) => [pt[0], '10%'] }} />
+        <Tooltip tooltip={{ trigger: 'axis', position: pt => [pt[0], '10%'] }} />
         <Title title={{ left: 'center', text: 'Large Ara Chart' }} />
         <Toolbox toolbox={{ feature: { dataZoom: { yAxisIndex: 'none' }, restore: {}, saveAsImage: {} } }} />
         <DataZoom
@@ -1670,7 +1671,7 @@ export const LineFisheyeLens: Story = {
         initXY: number[],
         currPoint: number[],
         xPixelSpan: number,
-        yPixelSpan: number
+        yPixelSpan: number,
       ) {
         var dataXY0 = myChart.convertFromPixel({ gridIndex: 0 }, initXY);
         var dataXY1 = myChart.convertFromPixel({ gridIndex: 0 }, currPoint);
@@ -1928,7 +1929,7 @@ export const LinePen: Story = {
         var pointInPixel = [params.offsetX, params.offsetY];
         var pointInGrid = myChart.convertFromPixel('grid', pointInPixel);
         if (myChart.containPixel('grid', pointInPixel)) {
-          setData((prev) => [...prev, pointInGrid]);
+          setData(prev => [...prev, pointInGrid]);
         }
       });
       zr.on('mousemove', function (params) {
@@ -2046,7 +2047,7 @@ export const LineTooltipTouch: Story = {
             lineStyle: { color: '#7581BD', width: 2 },
             label: {
               show: true,
-              formatter: (params) => echarts.time.format(params.value, '{yyyy}-{MM}-{dd}', true),
+              formatter: params => echarts.time.format(params.value, '{yyyy}-{MM}-{dd}', true),
               backgroundColor: '#7581BD',
             },
             handle: { show: true, color: '#7581BD' },
@@ -2100,7 +2101,7 @@ export const LineTooltipTouch: Story = {
       >
         <Title title={{ left: 'center', text: 'Tootip and dataZoom on Mobile Device' }} />
         <Legend legend={{ top: 'bottom', data: ['Intention'] }} />
-        <Tooltip tooltip={{ triggerOn: 'none', position: (pt) => [pt[0], 130] }} />
+        <Tooltip tooltip={{ triggerOn: 'none', position: pt => [pt[0], 130] }} />
         <Toolbox
           toolbox={{
             left: 'center',
@@ -2165,7 +2166,7 @@ export const LineDraggable: Story = {
               onmouseout: () => hideTip(),
               z: 100,
             } as GraphicComponentLooseOption;
-          })
+          }),
         );
       };
       window.addEventListener('resize', updatePosition);
@@ -2232,7 +2233,7 @@ export const IntradayBreaks1: Story = {
         todayCloseTime.setUTCHours(16, 0); // Close time
       }
       var valBreak = false;
-      for (var val = 1669; time.getTime() <= endTime; ) {
+      for (var val = 1669; time.getTime() <= endTime;) {
         var delta;
         if (valBreak) {
           delta = Math.floor((Math.random() - 0.5 * Math.sin(val / 1000)) * 20 * 100) / 10;

@@ -1,4 +1,5 @@
-import { BarChart, LineChart, PieChart } from '@fanciers/echarts-react';
+import type { BarChart, PieChart } from '@fanciers/echarts-react';
+import { LineChart } from '@fanciers/echarts-react';
 import type {
   BarSeriesOption,
   LineSeriesOption,
@@ -6,7 +7,7 @@ import type {
   XAXisComponentOption,
   YAXisComponentOption,
 } from 'echarts';
-import { describe, it, expectTypeOf } from 'vitest';
+import { describe, it, expectTypeOf } from 'vite-plus/test';
 
 type Arrayable<T> = T | T[];
 
