@@ -1,6 +1,6 @@
 {
   "name": "@fanciers/echarts-react",
-  "version": "0.0.9",
+  "version": "0.0.10",
   "description": "ECharts <3 React",
   "keywords": [
     "chart",
@@ -35,29 +35,30 @@
     "lint": "vp lint",
     "lint:fix": "vp lint --fix",
     "test": "vp test run",
+    "test:package": "tsc --ignoreConfig --noEmit --strict --target esnext --jsx react-jsx tests/consumer.tsx",
     "prepack": "vp pack"
   },
   "dependencies": {
     "echarts": "^6.1.0"
   },
   "devDependencies": {
-    "@storybook/addon-docs": "^11.0.7",
-    "@storybook/react": "^11.0.7",
-    "@storybook/react-vite": "^11.0.7",
+    "@storybook/addon-docs": "^11.1.0",
+    "@storybook/react": "^11.1.0",
+    "@storybook/react-vite": "^11.1.0",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "happy-dom": "^21.0.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "storybook": "^11.0.7",
+    "storybook": "^11.1.0",
     "swr": "^2.5.1",
     "typescript": "^7.1.2",
-    "vite-plus": "^1.11.0"
+    "vite-plus": "^1.12.0"
   },
   "peerDependencies": {
     "react": ">=18.0.0",
     "react-dom": ">=18.0.0"
   },
-  "packageManager": "pnpm@12.29.0"
+  "packageManager": "pnpm@12.30.1"
 }

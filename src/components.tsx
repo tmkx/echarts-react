@@ -42,18 +42,15 @@ import {
   TransformComponent,
   VisualMapComponent,
 } from 'echarts/components';
-import type { ComponentOption } from 'echarts/types/src/util/types.js';
 import React from 'react';
-import { useChartContext, useRegister, type EChartExt } from './shared.js';
+import { register, useChartContext, type ComponentOption, type EChartExt } from './shared.js';
 
-function defineComponent<T extends ComponentOption>(ext: EChartExt) {
+function defineComponent<T extends ComponentOption>(ext: EChartExt, mode?: 'live') {
   return function ChartComponent(props: ComposeOption<T>) {
     const ctx = useChartContext();
     const key = React.useRef(null);
 
-    useRegister(echarts => {
-      echarts.use(ext);
-    });
+    React.useLayoutEffect(() => register(ctx, ext, mode), [ctx]);
 
     React.useLayoutEffect(() => {
       ctx.options.set(key, props);
@@ -73,15 +70,18 @@ function defineComponent<T extends ComponentOption>(ext: EChartExt) {
 
 export const Brush = /*#__PURE__*/ defineComponent<BrushComponentOption>([BrushComponent]);
 
-export const Calendar = /*#__PURE__*/ defineComponent<CalendarComponentOption>([CalendarComponent]);
+export const Calendar = /*#__PURE__*/ defineComponent<CalendarComponentOption>([CalendarComponent], 'live');
 
-export const Dataset = /*#__PURE__*/ defineComponent<DatasetComponentOption>([DatasetComponent, TransformComponent]);
+export const Dataset = /*#__PURE__*/ defineComponent<DatasetComponentOption>(
+  [DatasetComponent, TransformComponent],
+  'live',
+);
 
 export const DataZoom = /*#__PURE__*/ defineComponent<DataZoomComponentOption>([DataZoomComponent]);
 
 export const Geo = /*#__PURE__*/ defineComponent<GeoComponentOption>([GeoComponent]);
 
-export const Graphic = /*#__PURE__*/ defineComponent<GraphicComponentOption>([GraphicComponent]);
+export const Graphic = /*#__PURE__*/ defineComponent<GraphicComponentOption>([GraphicComponent], 'live');
 
 export const Legend = /*#__PURE__*/ defineComponent<LegendComponentOption>(LegendComponent);
 
@@ -91,7 +91,7 @@ export const MarkLine = /*#__PURE__*/ defineComponent<MarkLineComponentOption>(M
 
 export const MarkPoint = /*#__PURE__*/ defineComponent<MarkPointComponentOption>(MarkPointComponent);
 
-export const Matrix = /*#__PURE__*/ defineComponent<MatrixComponentOption>(MatrixComponent);
+export const Matrix = /*#__PURE__*/ defineComponent<MatrixComponentOption>(MatrixComponent, 'live');
 
 export const Polar = /*#__PURE__*/ defineComponent<PolarComponentOption>(PolarComponent);
 
@@ -101,7 +101,7 @@ export const SingleAxis = /*#__PURE__*/ defineComponent<SingleAxisComponentOptio
 
 export const Timeline = /*#__PURE__*/ defineComponent<TimelineComponentOption>(TimelineComponent);
 
-export const Title = /*#__PURE__*/ defineComponent<TitleComponentOption>(TitleComponent);
+export const Title = /*#__PURE__*/ defineComponent<TitleComponentOption>(TitleComponent, 'live');
 
 export const Toolbox = /*#__PURE__*/ defineComponent<ToolboxComponentOption>(ToolboxComponent);
 

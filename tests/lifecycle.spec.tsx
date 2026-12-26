@@ -13,7 +13,15 @@ vi.mock('echarts/core', async importOriginal => ({
 }));
 
 function createChart() {
-  return { dispose: vi.fn(), resize: vi.fn(), setOption: vi.fn(), getOption: vi.fn(() => ({})) };
+  return {
+    on: vi.fn(),
+    off: vi.fn(),
+    dispatchAction: vi.fn(),
+    dispose: vi.fn(),
+    resize: vi.fn(),
+    setOption: vi.fn(),
+    getOption: vi.fn(() => ({})),
+  };
 }
 
 let host: HTMLDivElement;
@@ -56,6 +64,21 @@ it('transfers the instance to a new ref without reinitializing it', () => {
   render(null);
   expect(callback).toHaveBeenLastCalledWith(null);
   expect(chart.dispose).toHaveBeenCalledTimes(1);
+});
+
+it('removes the restore listener and reinstates the original dispatch method on unmount', () => {
+  const dispatch = chart.dispatchAction;
+  const off = chart.off;
+  render(<LineChart />);
+  const listener = chart.on.mock.calls.find(([event]) => event === 'restore')?.[1];
+  expect(listener).toBeTypeOf('function');
+  chart.dispatchAction({ type: 'highlight' }, true);
+  expect(dispatch).toHaveBeenCalledWith({ type: 'highlight' }, true);
+  expect(chart.setOption).toHaveBeenCalledTimes(1);
+  render(null);
+  expect(chart.off).toBe(off);
+  expect(off).toHaveBeenCalledWith('restore', listener);
+  expect(chart.dispatchAction).toBe(dispatch);
 });
 
 it('disposes both instances when StrictMode remounts the chart', () => {

@@ -1,10 +1,9 @@
 import { AxisBreak as EChartAxisBreak } from 'echarts/features';
-import { useRegister } from './shared.js';
+import React from 'react';
+import { ChartContext, register } from './shared.js';
 
 export function AxisBreak() {
-  useRegister(echarts => {
-    echarts.use(EChartAxisBreak);
-  });
-
+  const ctx = React.useContext(ChartContext);
+  React.useLayoutEffect(() => register(ctx, EChartAxisBreak), [ctx]);
   return null;
 }
