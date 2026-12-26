@@ -38,3 +38,9 @@ jobs:
 
       - name: Test
         run: pnpm test
+
+      - name: Check published types
+        run: |
+          pnpm run prepack
+          pnpm run test:package --module nodenext
+          pnpm run test:package --module preserve
